@@ -4,4 +4,13 @@ menu "cell_scan"
         default y
         help
             Marks a receive-only image (scripts/lab/fly.sh SCAN=1 flies it without the lab cell or a SIM).
+
+    config CELL_SCAN_RX_GAIN
+        int "Receive gain at start (-1 = hardware AGC)"
+        range -1 82
+        default 40
+        help
+            The radio's receive gain when the scanner starts: an index into the radio's gain table (not dB), or -1
+            for the hardware AGC. The `gain` console command still changes it at run time. The best value depends on
+            the board and its antenna: on a XIAO ESP32-S3 with a wideband antenna 70 decoded a weak cell most often.
 endmenu

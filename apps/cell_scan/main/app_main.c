@@ -196,12 +196,14 @@ static void scan_task(void *arg)
 	if (rc == 0) rc = esp_sdr_set_freq_corr_ppb(ppb);
 	if (rc == 0) rc = esp_sdr_init();
 	if (rc == 0) rc = esp_sdr_rx_set_lpf(0);
-	if (rc == 0) rc = esp_sdr_rx_set_gain(40);
+	if (rc == 0) rc = esp_sdr_rx_set_gain(CONFIG_CELL_SCAN_RX_GAIN);
 	if (rc == 0) rc = scan_init(NULL);
 	g_start_rc = rc;
 	if (rc != 0) P("cell_scan: start failed (%d)\n", rc);
-	else P("cell_scan: ready; crystal %ld ppb (%s). Commands: scan [band | from to], nr [band | MHz], lock <MHz> [PCI], "
-	       "xtal [set <ppb> | clear], selftest, diag <MHz>\n", (long)ppb, g_stored ? "stored" : "not measured yet");
+	else P("cell_scan: ready; crystal %ld ppb (%s), gain %d%s. Commands: scan [band | from to], nr [band | MHz], "
+	       "lock <MHz> [PCI], xtal [set <ppb> | clear], selftest, diag <MHz>\n", (long)ppb,
+	       g_stored ? "stored" : "not measured yet", CONFIG_CELL_SCAN_RX_GAIN,
+	       CONFIG_CELL_SCAN_RX_GAIN < 0 ? " (AGC)" : "");
 	static const struct lab_shell shell = {build_stamp, no_sim, sim_none, sim_clear, run};
 	lab_shell_run(&shell);
 }
